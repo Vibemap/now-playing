@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>SF LIVE — Design System Style Guide</title>
+
+<!-- Real brand fonts, loaded from the live site -->
+<style>
+  @font-face { font-family:"Obviously Wide"; src:url("https://sflive.art/wp-content/uploads/2025/07/Obviously-Wide.otf") format("opentype");        font-weight:400; font-display:swap; }
+  @font-face { font-family:"Obviously Wide"; src:url("https://sflive.art/wp-content/uploads/2025/07/Obviously-WideMedium.otf") format("opentype");  font-weight:500; font-display:swap; }
+  @font-face { font-family:"Obviously Wide"; src:url("https://sflive.art/wp-content/uploads/2025/10/Obviously-WideSemibold.otf") format("opentype");font-weight:600; font-display:swap; }
+  @font-face { font-family:"Obviously Wide"; src:url("https://sflive.art/wp-content/uploads/2025/07/Obviously-WideBold.otf") format("opentype");    font-weight:700; font-display:swap; }
+  @font-face { font-family:"Obviously Wide"; src:url("https://sflive.art/wp-content/uploads/2025/07/Obviously-WideBlack.otf") format("opentype");   font-weight:900; font-display:swap; }
+  @font-face { font-family:"Barlow"; src:url("https://sflive.art/wp-content/uploads/2025/07/Barlow-Regular.ttf") format("truetype");  font-weight:400; font-display:swap; }
+  @font-face { font-family:"Barlow"; src:url("https://sflive.art/wp-content/uploads/2025/10/Barlow-Medium.ttf") format("truetype");   font-weight:500; font-display:swap; }
+  @font-face { font-family:"Barlow"; src:url("https://sflive.art/wp-content/uploads/2025/10/Barlow-SemiBold.ttf") format("truetype"); font-weight:600; font-display:swap; }
+  @font-face { font-family:"Barlow"; src:url("https://sflive.art/wp-content/uploads/2025/11/Barlow-Italic.ttf") format("truetype");   font-weight:400; font-style:italic; font-display:swap; }
+</style>
+
+<link rel="stylesheet" href="./tokens/tokens.css" />
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--sfl-bg); color: var(--sfl-text);
+    font-family: var(--sfl-font-body); line-height: var(--sfl-leading-normal);
+  }
+  .wrap { max-width: 1100px; margin: 0 auto; padding: var(--sfl-space-7) var(--sfl-space-5); }
+  h1,h2,h3 { font-family: var(--sfl-font-display); letter-spacing: var(--sfl-tracking-display); margin: 0; }
+  h1 { font-weight: 900; font-size: var(--sfl-text-4xl); line-height: var(--sfl-leading-tight); color: var(--sfl-color-red); text-transform: uppercase; }
+  h2 { font-weight: 700; font-size: var(--sfl-text-2xl); margin: var(--sfl-space-8) 0 var(--sfl-space-4); border-bottom: 2px solid var(--sfl-border); padding-bottom: var(--sfl-space-3); }
+  h3 { font-weight: 600; font-size: var(--sfl-text-lg); margin-bottom: var(--sfl-space-3); text-transform: uppercase; letter-spacing: var(--sfl-tracking-wide); color: var(--sfl-text-muted); }
+  .lead { font-size: var(--sfl-text-lg); color: var(--sfl-text-muted); max-width: 60ch; }
+  .grid { display: grid; gap: var(--sfl-space-4); }
+  .swatches { grid-template-columns: repeat(auto-fill, minmax(150px,1fr)); }
+  .swatch { border: 1px solid var(--sfl-border); border-radius: var(--sfl-radius-md); overflow: hidden; }
+  .swatch .chip { height: 84px; }
+  .swatch .meta { padding: var(--sfl-space-3); font-size: var(--sfl-text-sm); }
+  .swatch .meta b { display:block; font-family: var(--sfl-font-display); font-weight:600; }
+  .swatch .meta code { color: var(--sfl-text-muted); font-family: ui-monospace, monospace; }
+
+  /* --- Component samples --- */
+  .btn { display:inline-flex; align-items:center; justify-content:center; gap:.5em;
+    font-family: var(--sfl-font-display); font-weight:600; text-transform:uppercase;
+    letter-spacing: var(--sfl-tracking-wide); font-size: var(--sfl-text-sm);
+    padding: .7em 1.4em; border-radius: var(--sfl-radius-pill); border: 2px solid transparent;
+    cursor:pointer; text-decoration:none; transition: all .15s ease; }
+  .btn-primary { background: var(--sfl-primary); color:#fff; }
+  .btn-primary:hover { background: var(--sfl-primary-hover); }
+  .btn-outline { background: transparent; color: var(--sfl-color-navy); border-color: var(--sfl-color-navy); }
+  .btn-outline:hover { background: var(--sfl-color-navy); color:#fff; }
+  .btn-ghost { background: transparent; color: var(--sfl-color-red); padding-left:0; padding-right:0; border-radius:0; }
+  .btn-ghost:hover { text-decoration: underline; }
+
+  .badge { display:inline-flex; align-items:center; font-family: var(--sfl-font-body); font-weight:600;
+    font-size: var(--sfl-text-xs); text-transform:uppercase; letter-spacing: var(--sfl-tracking-wide);
+    padding: .3em .8em; border-radius: var(--sfl-radius-pill); }
+  .badge-gold { background: var(--sfl-color-gold); color: var(--sfl-color-navy); }
+  .badge-red  { background: var(--sfl-color-red);  color:#fff; }
+  .badge-navy { background: var(--sfl-color-navy); color:#fff; }
+
+  .cards { grid-template-columns: repeat(auto-fill, minmax(240px,1fr)); }
+  .card { border-radius: var(--sfl-radius-lg); overflow:hidden; background:#fff; box-shadow: var(--sfl-shadow-md); }
+  .card .img { aspect-ratio: 4/3; background: linear-gradient(135deg, var(--sfl-color-navy), var(--sfl-color-red)); position:relative; }
+  .card .img .tag { position:absolute; top: var(--sfl-space-3); left: var(--sfl-space-3); }
+  .card .body { padding: var(--sfl-space-4); }
+  .card .body h4 { font-family: var(--sfl-font-display); font-weight:700; font-size: var(--sfl-text-xl); margin:0 0 .25em; color: var(--sfl-color-navy); }
+  .card .body p { margin:0 0 var(--sfl-space-3); color: var(--sfl-text-muted); font-size: var(--sfl-text-sm); }
+
+  .nav { display:flex; align-items:center; justify-content:space-between; background:#000; color:#fff;
+    padding: var(--sfl-space-4) var(--sfl-space-5); border-radius: var(--sfl-radius-md); }
+  .nav .logo { font-family: var(--sfl-font-display); font-weight:900; text-transform:uppercase; color: var(--sfl-color-red); font-size: var(--sfl-text-xl); letter-spacing: var(--sfl-tracking-display); }
+  .nav .links { display:flex; gap: var(--sfl-space-5); }
+  .nav .links a { color:#fff; text-decoration:none; font-weight:500; font-size: var(--sfl-text-sm); text-transform:uppercase; letter-spacing: var(--sfl-tracking-wide); }
+  .nav .links a:hover { color: var(--sfl-color-gold); }
+
+  .hero { background:#000; color:#fff; border-radius: var(--sfl-radius-lg); padding: var(--sfl-space-8) var(--sfl-space-6); text-align:center; }
+  .hero h1 { font-size: clamp(2.5rem, 6vw, 3.75rem); }
+  .hero p { color: var(--sfl-gray-300); font-size: var(--sfl-text-lg); max-width: 50ch; margin: var(--sfl-space-4) auto var(--sfl-space-5); }
+
+  .newsletter { background: var(--sfl-color-gold); color: var(--sfl-color-navy); border-radius: var(--sfl-radius-lg); padding: var(--sfl-space-6); display:flex; gap: var(--sfl-space-4); align-items:center; flex-wrap:wrap; justify-content:space-between; }
+  .newsletter form { display:flex; gap: var(--sfl-space-2); }
+  .newsletter input { padding:.7em 1em; border:none; border-radius: var(--sfl-radius-pill); min-width:220px; font-family: var(--sfl-font-body); }
+
+  .type-row { display:flex; align-items:baseline; gap: var(--sfl-space-4); padding: var(--sfl-space-3) 0; border-bottom:1px dashed var(--sfl-border); }
+  .type-row .label { width:120px; flex:none; color: var(--sfl-text-muted); font-size: var(--sfl-text-xs); font-family: ui-monospace,monospace; }
+  .row { display:flex; gap: var(--sfl-space-4); flex-wrap:wrap; align-items:center; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="badge badge-red" style="margin-bottom:1rem">Design System</div>
+    <h1>SF LIVE</h1>
+    <p class="lead">The visual language of <b>sflive.art</b> — art that's live in the 415. Tokens, type,
+      and components extracted from the live site. Gallery-minimal: bold display type, high contrast,
+      photo-forward cards.</p>
+  </header>
+
+  <h2>Color</h2>
+  <h3>Brand</h3>
+  <div class="grid swatches">
+    <div class="swatch"><div class="chip" style="background:#db1e3a"></div><div class="meta"><b>Red</b><code>#db1e3a</code><br>primary · wordmark</div></div>
+    <div class="swatch"><div class="chip" style="background:#142a51"></div><div class="meta"><b>Navy</b><code>#142a51</code><br>ink · headings</div></div>
+    <div class="swatch"><div class="chip" style="background:#f5d983"></div><div class="meta"><b>Gold</b><code>#f5d983</code><br>accent</div></div>
+    <div class="swatch"><div class="chip" style="background:#000000"></div><div class="meta"><b>Black</b><code>#000000</code><br>dark sections</div></div>
+    <div class="swatch"><div class="chip" style="background:#ffffff;border-bottom:1px solid #eee"></div><div class="meta"><b>White</b><code>#ffffff</code></div></div>
+  </div>
+  <h3 style="margin-top:1.5rem">Neutrals</h3>
+  <div class="grid swatches">
+    <div class="swatch"><div class="chip" style="background:#fafafa;border-bottom:1px solid #eee"></div><div class="meta"><code>#fafafa</code></div></div>
+    <div class="swatch"><div class="chip" style="background:#f5f5f5"></div><div class="meta"><code>#f5f5f5</code></div></div>
+    <div class="swatch"><div class="chip" style="background:#ebebeb"></div><div class="meta"><code>#ebebeb</code></div></div>
+    <div class="swatch"><div class="chip" style="background:#e6e4e8"></div><div class="meta"><code>#e6e4e8</code></div></div>
+    <div class="swatch"><div class="chip" style="background:#bdbdbd"></div><div class="meta"><code>#bdbdbd</code></div></div>
+    <div class="swatch"><div class="chip" style="background:#777777"></div><div class="meta"><code>#777777</code></div></div>
+    <div class="swatch"><div class="chip" style="background:#333333"></div><div class="meta"><code>#333333</code></div></div>
+    <div class="swatch"><div class="chip" style="background:#0c0c0c"></div><div class="meta"><code>#0c0c0c</code></div></div>
+  </div>
+
+  <h2>Typography</h2>
+  <h3>Display — Obviously Wide</h3>
+  <div class="type-row"><span class="label">4xl / 900</span><span style="font-family:var(--sfl-font-display);font-weight:900;font-size:var(--sfl-text-4xl);line-height:1.1;text-transform:uppercase;color:var(--sfl-color-red)">Live in the 415</span></div>
+  <div class="type-row"><span class="label">2xl / 700</span><span style="font-family:var(--sfl-font-display);font-weight:700;font-size:var(--sfl-text-2xl)">Tonight's Picks</span></div>
+  <div class="type-row"><span class="label">xl / 600</span><span style="font-family:var(--sfl-font-display);font-weight:600;font-size:var(--sfl-text-xl)">Featured Curators</span></div>
+  <h3 style="margin-top:1.5rem">Body — Barlow</h3>
+  <div class="type-row"><span class="label">lg / 400</span><span style="font-size:var(--sfl-text-lg)">A curated guide to live performance and culture across San Francisco.</span></div>
+  <div class="type-row"><span class="label">base / 400</span><span style="font-size:var(--sfl-text-base)">From theater and comedy to music and dance, citywide.</span></div>
+  <div class="type-row"><span class="label">base / italic</span><span style="font-style:italic">See the picks from this week's guest curator.</span></div>
+
+  <h2>Buttons</h2>
+  <div class="row">
+    <a class="btn btn-primary">See Picks</a>
+    <a class="btn btn-outline">Explore Venues</a>
+    <a class="btn btn-ghost">View all events →</a>
+  </div>
+
+  <h2>Badges</h2>
+  <div class="row">
+    <span class="badge badge-gold">Tonight</span>
+    <span class="badge badge-red">Sold Out</span>
+    <span class="badge badge-navy">Comedy</span>
+  </div>
+
+  <h2>Navigation</h2>
+  <nav class="nav">
+    <span class="logo">SF LIVE</span>
+    <span class="links"><a>Events</a><a>Curators</a><a>Venues</a><a>About</a></span>
+  </nav>
+
+  <h2>Hero</h2>
+  <section class="hero">
+    <h1>Art that's live<br>in the 415</h1>
+    <p>Your curated guide to live performance and culture across San Francisco.</p>
+    <a class="btn btn-primary">Browse the calendar</a>
+  </section>
+
+  <h2>Cards</h2>
+  <div class="grid cards">
+    <article class="card"><div class="img"><span class="badge badge-gold tag">Curator</span></div><div class="body"><h4>Maya Chen</h4><p>Dance &amp; experimental performance picks for this week.</p><a class="btn btn-ghost">See Picks →</a></div></article>
+    <article class="card"><div class="img"><span class="badge badge-navy tag">Venue</span></div><div class="body"><h4>The Chapel</h4><p>Mission District · live music &amp; intimate shows.</p><a class="btn btn-ghost">Explore →</a></div></article>
+    <article class="card"><div class="img"><span class="badge badge-red tag">Tonight</span></div><div class="body"><h4>Comedy Night</h4><p>Stand-up showcase · 8:00 PM · North Beach.</p><a class="btn btn-ghost">Details →</a></div></article>
+  </div>
+
+  <h2>Newsletter</h2>
+  <section class="newsletter">
+    <div>
+      <h3 style="color:var(--sfl-color-navy);margin:0">SF LIVE Spotlight</h3>
+      <div style="font-size:var(--sfl-text-sm)">The week's best live art, in your inbox.</div>
+    </div>
+    <form onsubmit="return false">
+      <input type="email" placeholder="you@email.com" />
+      <button class="btn btn-primary" type="submit">Subscribe</button>
+    </form>
+  </section>
+
+  <footer style="margin-top:var(--sfl-space-8);padding-top:var(--sfl-space-5);border-top:2px solid var(--sfl-border);color:var(--sfl-text-muted);font-size:var(--sfl-text-sm)">
+    Tokens extracted from <b>sflive.art</b> · brand colors authoritative · radii &amp; shadows inferred.
+  </footer>
+
+</div>
+</body>
+</html>
