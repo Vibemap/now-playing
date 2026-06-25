@@ -1,0 +1,58 @@
+/* ==========================================================================
+   SF LIVE — Design System entry stylesheet
+   Every design rendered in this project receives this file's @import closure.
+   It loads the brand fonts and the SF LIVE tokens, then applies base styling
+   so generic components come out on-brand.
+   Source: https://sflive.art/
+   ========================================================================== */
+
+/* --- Brand fonts (served from the live site) -------------------------- */
+@font-face { font-family:"Obviously Wide"; src:url("https://sflive.art/wp-content/uploads/2025/07/Obviously-Wide.otf") format("opentype");         font-weight:400; font-display:swap; }
+@font-face { font-family:"Obviously Wide"; src:url("https://sflive.art/wp-content/uploads/2025/07/Obviously-WideMedium.otf") format("opentype");   font-weight:500; font-display:swap; }
+@font-face { font-family:"Obviously Wide"; src:url("https://sflive.art/wp-content/uploads/2025/10/Obviously-WideSemibold.otf") format("opentype"); font-weight:600; font-display:swap; }
+@font-face { font-family:"Obviously Wide"; src:url("https://sflive.art/wp-content/uploads/2025/07/Obviously-WideBold.otf") format("opentype");     font-weight:700; font-display:swap; }
+@font-face { font-family:"Obviously Wide"; src:url("https://sflive.art/wp-content/uploads/2025/07/Obviously-WideBlack.otf") format("opentype");    font-weight:900; font-display:swap; }
+@font-face { font-family:"Barlow"; src:url("https://sflive.art/wp-content/uploads/2025/07/Barlow-Regular.ttf") format("truetype");  font-weight:400; font-display:swap; }
+@font-face { font-family:"Barlow"; src:url("https://sflive.art/wp-content/uploads/2025/10/Barlow-Medium.ttf") format("truetype");   font-weight:500; font-display:swap; }
+@font-face { font-family:"Barlow"; src:url("https://sflive.art/wp-content/uploads/2025/10/Barlow-SemiBold.ttf") format("truetype"); font-weight:600; font-display:swap; }
+@font-face { font-family:"Barlow"; src:url("https://sflive.art/wp-content/uploads/2025/11/Barlow-Italic.ttf") format("truetype");   font-weight:400; font-style:italic; font-display:swap; }
+
+/* --- Tokens ----------------------------------------------------------- */
+@import "./tokens/tokens.css";
+
+/* --- Base ------------------------------------------------------------- */
+body {
+  font-family: var(--sfl-font-body);
+  color: var(--sfl-text);
+  background: var(--sfl-bg);
+  line-height: var(--sfl-leading-normal);
+}
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--sfl-font-display);
+  color: var(--sfl-color-navy);
+  letter-spacing: var(--sfl-tracking-display);
+  line-height: var(--sfl-leading-tight);
+}
+a { color: var(--sfl-color-red); }
+
+/* --- Idiomatic helpers (optional, match the site's look) -------------- */
+.sfl-display { font-family: var(--sfl-font-display); font-weight: 900; text-transform: uppercase; letter-spacing: var(--sfl-tracking-display); }
+.sfl-eyebrow { font-weight: 600; text-transform: uppercase; letter-spacing: var(--sfl-tracking-wide); font-size: var(--sfl-text-sm); color: var(--sfl-text-muted); }
+
+.sfl-btn { display:inline-flex; align-items:center; justify-content:center; gap:.5em;
+  font-family: var(--sfl-font-display); font-weight:600; text-transform:uppercase;
+  letter-spacing: var(--sfl-tracking-wide); font-size: var(--sfl-text-sm);
+  padding:.7em 1.4em; border-radius: var(--sfl-radius-pill); border:2px solid transparent;
+  cursor:pointer; text-decoration:none; transition: all .15s ease; }
+.sfl-btn--primary { background: var(--sfl-primary); color:#fff; }
+.sfl-btn--primary:hover { background: var(--sfl-primary-hover); }
+.sfl-btn--outline { background:transparent; color: var(--sfl-color-navy); border-color: var(--sfl-color-navy); }
+.sfl-btn--outline:hover { background: var(--sfl-color-navy); color:#fff; }
+
+.sfl-badge { display:inline-flex; align-items:center; font-weight:600; font-size: var(--sfl-text-xs);
+  text-transform:uppercase; letter-spacing: var(--sfl-tracking-wide); padding:.3em .8em; border-radius: var(--sfl-radius-pill); }
+.sfl-badge--gold { background: var(--sfl-color-gold); color: var(--sfl-color-navy); }
+.sfl-badge--red  { background: var(--sfl-color-red);  color:#fff; }
+.sfl-badge--navy { background: var(--sfl-color-navy); color:#fff; }
+
+.sfl-card { border-radius: var(--sfl-radius-lg); overflow:hidden; background:#fff; box-shadow: var(--sfl-shadow-md); }

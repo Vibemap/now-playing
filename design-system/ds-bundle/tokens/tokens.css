@@ -1,0 +1,92 @@
+/* ==========================================================================
+   SF LIVE — Design Tokens
+   Extracted from the live site (sflive.art) Astra global colors + theme fonts.
+   Brand colors are authoritative (pulled from --ast-global-color-* variables).
+   Neutrals are the WordPress/Astra block-editor scale used across the site.
+   Radii/shadows marked (inferred) are sensible defaults, not extracted values.
+   ========================================================================== */
+
+:root {
+  /* --- Brand ------------------------------------------------------------- */
+  --sfl-color-red:        #db1e3a; /* primary — wordmark, CTAs (ast-color-0/7) */
+  --sfl-color-red-hover:  #b81830; /* (inferred) darker red for hover/active   */
+  --sfl-color-navy:       #142a51; /* ink — headings, body text (ast-color-1/2/3) */
+  --sfl-color-gold:       #f5d983; /* accent — highlights, tags (ast-color-4)   */
+  --sfl-color-gold-hover: #ecca5f; /* (inferred) */
+  --sfl-color-white:      #ffffff; /* (ast-color-5) */
+  --sfl-color-black:      #000000; /* (ast-color-8) */
+
+  /* --- Neutrals (site grays) -------------------------------------------- */
+  --sfl-gray-50:  #fafafa;
+  --sfl-gray-100: #f5f5f5;
+  --sfl-gray-150: #ebebeb;
+  --sfl-gray-200: #e6e4e8; /* subtle background (ast-color-6) */
+  --sfl-gray-300: #bdbdbd;
+  --sfl-gray-600: #777777;
+  --sfl-gray-800: #333333;
+  --sfl-gray-900: #0c0c0c;
+
+  /* --- Semantic ---------------------------------------------------------- */
+  --sfl-bg:              var(--sfl-color-white);
+  --sfl-bg-inverse:      var(--sfl-color-black);
+  --sfl-bg-subtle:       var(--sfl-gray-200);
+  --sfl-text:            var(--sfl-color-navy);
+  --sfl-text-muted:      var(--sfl-gray-600);
+  --sfl-text-inverse:    var(--sfl-color-white);
+  --sfl-primary:         var(--sfl-color-red);
+  --sfl-primary-hover:   var(--sfl-color-red-hover);
+  --sfl-accent:          var(--sfl-color-gold);
+  --sfl-border:          var(--sfl-gray-150);
+
+  /* --- Typography -------------------------------------------------------- */
+  /* Display: "Obviously Wide" (400/500/600/700/900). Body: "Barlow" (400/500/600). */
+  --sfl-font-display: "Obviously Wide", "Arial Narrow", system-ui, sans-serif;
+  --sfl-font-body:    "Barlow", "Open Sans", system-ui, -apple-system, sans-serif;
+
+  --sfl-weight-regular:  400;
+  --sfl-weight-medium:   500;
+  --sfl-weight-semibold: 600;
+  --sfl-weight-bold:     700;
+  --sfl-weight-black:    900;
+
+  /* Type scale (rem) — display-led, gallery hierarchy */
+  --sfl-text-xs:   0.75rem;   /* 12px */
+  --sfl-text-sm:   0.875rem;  /* 14px */
+  --sfl-text-base: 1rem;      /* 16px */
+  --sfl-text-lg:   1.125rem;  /* 18px */
+  --sfl-text-xl:   1.5rem;    /* 24px */
+  --sfl-text-2xl:  2rem;      /* 32px */
+  --sfl-text-3xl:  2.75rem;   /* 44px */
+  --sfl-text-4xl:  3.75rem;   /* 60px — hero display */
+
+  --sfl-leading-tight:  1.1;
+  --sfl-leading-snug:   1.25;
+  --sfl-leading-normal: 1.5;
+  --sfl-tracking-display: -0.01em;
+  --sfl-tracking-wide:    0.04em; /* uppercase nav/labels */
+
+  /* --- Spacing (Stackable preset scale 20–80) --------------------------- */
+  --sfl-space-1:  0.25rem;
+  --sfl-space-2:  0.5rem;
+  --sfl-space-3:  0.75rem;
+  --sfl-space-4:  1rem;
+  --sfl-space-5:  1.5rem;
+  --sfl-space-6:  2rem;
+  --sfl-space-7:  3rem;
+  --sfl-space-8:  4rem;
+
+  /* --- Layout ------------------------------------------------------------ */
+  --sfl-container:        1400px; /* normal container (ast normal width) */
+  --sfl-container-narrow: 750px;  /* narrow container (ast narrow width) */
+
+  /* --- Radii (inferred) -------------------------------------------------- */
+  --sfl-radius-sm:   4px;
+  --sfl-radius-md:   8px;
+  --sfl-radius-lg:   16px;
+  --sfl-radius-pill: 999px;
+
+  /* --- Shadows (inferred) ------------------------------------------------ */
+  --sfl-shadow-sm: 0 1px 3px rgba(0,0,0,0.10);
+  --sfl-shadow-md: 0 4px 16px rgba(0,0,0,0.12);
+  --sfl-shadow-lg: 0 12px 32px rgba(0,0,0,0.18);
+}
