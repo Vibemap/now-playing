@@ -28,7 +28,7 @@ the player then embeds it. The client secret stays server-side.
 1. Create an app at <https://developer.spotify.com/dashboard> → copy the **Client ID** and
    **Client Secret**. (No redirect URI needed — Client Credentials doesn't use one.)
 2. Provide the credentials:
-   - **Local:** `cp .env.example .env` and fill in the two values (`netlify dev` loads `.env`).
+   - **Local:** `cp .env.example .env` and fill in the values (`netlify dev` loads `.env`).
    - **Production:** Netlify → Site settings → Environment variables, or
      `netlify env:set SPOTIFY_CLIENT_ID …` / `SPOTIFY_CLIENT_SECRET …`.
 3. `npx netlify dev` and drop an artist on the platter — it resolves and plays.
@@ -48,7 +48,7 @@ play a 30s preview; full playback happens for listeners already signed into Spot
 - **Player style** — a Vinyl / Cassette toggle above the player; cassette reels spin while
   playing. Defaults to Vinyl; choice persists (`np-player`). (Could later default per city.)
 - **Turntable** — spins + tonearm drops when something is playing.
-- **Pulsing map** (Leaflet + Carto tiles, light/dark) — one animated pin per live show.
+- **Pulsing map** (Leaflet + Mapbox tiles, light/dark — needs `MAPBOX_TOKEN`) — one animated pin per live show.
 - **Drag-and-drop / click** — drag a card to the platter, click the card, or click a
   map pin → "Listen on the player".
 - **Jump off to SF LIVE** — every show links out to its `sflive.art` event page (the

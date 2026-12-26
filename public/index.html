@@ -216,7 +216,7 @@
 
   /* jukebox selection strips */
   .crate-list .card {
-    display: grid; grid-template-columns: 34px 40px 1fr 30px; align-items: center; gap: 9px;
+    display: grid; grid-template-columns: 52px 1fr 30px; align-items: center; gap: 11px;
     background: linear-gradient(var(--cassette-label, #faf4ea), #f1e7d4);
     border: 1px solid var(--line); border-radius: 6px; padding: 7px 11px 7px 7px;
     cursor: grab; transition: transform .1s, box-shadow .12s, border-color .12s;
@@ -227,25 +227,31 @@
   .crate-list .card:active { cursor: grabbing; }
   .crate-list .card.dragging { opacity: .4; }
   .crate-list .card.playing { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent) inset; }
+  /* jukebox selection code: a small tag tucked on the thumbnail, not the headline */
   .sel-code {
-    width: 34px; height: 40px; border-radius: 4px; flex: none;
-    background: linear-gradient(160deg, var(--accent), #b94a28); color: #fff;
-    font-family: "Helvetica Neue", Arial, sans-serif; font-weight: 800; font-size: 13px; letter-spacing: .5px;
-    display: grid; place-items: center; box-shadow: inset 0 0 0 2px rgba(255,255,255,.14);
+    position: absolute; left: 0; bottom: 0; padding: 1px 4px 0; border-top-right-radius: 4px;
+    background: rgba(20,14,10,.72); color: rgba(255,255,255,.85);
+    font-family: "Helvetica Neue", Arial, sans-serif; font-weight: 700; font-size: 9px; letter-spacing: .4px; line-height: 13px;
   }
   .card-thumb {
-    width: 40px; height: 40px; border-radius: 4px; flex: none; overflow: hidden;
+    position: relative;
+    width: 52px; height: 52px; border-radius: 4px; flex: none; overflow: hidden;
     background: var(--panel-2) center/cover no-repeat;
     display: grid; place-items: center; font-family: Arial, sans-serif; font-weight: 800;
     font-size: 12px; color: var(--accent-2);
   }
   .crate-list .card .info { min-width: 0; }
   .crate-list .card .name {
-    font-weight: 700; font-size: 14px; color: var(--ink); line-height: 1.15;
+    font-weight: 700; font-size: 15px; color: var(--ink); line-height: 1.2;
+    display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+  }
+  .crate-list .card .style {
+    margin-top: 2px; font-family: "Helvetica Neue", Arial, sans-serif; font-size: 11px; font-weight: 800;
+    letter-spacing: .6px; text-transform: uppercase; color: var(--accent);
     white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
   }
   .crate-list .card .sub {
-    font-family: "Helvetica Neue", Arial, sans-serif; font-size: 12px; color: var(--muted);
+    margin-top: 1px; font-family: "Helvetica Neue", Arial, sans-serif; font-size: 11.5px; color: var(--muted);
     white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
   }
   .card-genre {
@@ -484,6 +490,8 @@
     background: var(--accent); color: #1a120e; font-weight: 800; font-size: 13px;
   }
   .leaflet-bar a { background: var(--panel-2); color: var(--ink); border-color: var(--line); }
+  .leaflet-control-attribution { background: var(--overlay-bg) !important; color: var(--muted); font-size: 10px; }
+  .leaflet-control-attribution a { color: var(--muted); }
 
   /* ===================== Mobile ===================== */
   @media (max-width: 680px) {
@@ -707,6 +715,65 @@ function pickThumb(...imageArrays) {
   return null;
 }
 
+/* ---------- Musical style ----------
+   Vibemap has no genre field, so the style is a keyword guess from the event's
+   title (trusted most), then its tags, then its description. In the title and
+   tags the first matching rule wins (specific above broad); in the description
+   the style mentioned most often wins. `t` = only trust it in the title. */
+const STYLE_RULES = [
+  ["Karaoke",           /karaoke/g],
+  ["Open Mic",          /open[\s-]?mic/g],
+  ["Ballet",            /ballet|nutcracker/g],
+  ["Opera",             /\bopera\b/g, "t"],
+  ["Choral",            /\bchoir|choral|chorus\b|chorale|a cappella|glee club/g],
+  ["Jazz",              /jazz|bebop|big band|bossa nova/g],
+  ["Classical",         /chamber music|string quartet|classical|baroque|sonata|concerto|recital|conservatory|symphon|orchestra|philharmon|\bcello|violin|harpsichord/g],
+  ["Swing",             /\bswing\b|lindy/g],
+  ["Salsa",             /salsa|bachata/g],
+  ["Latin",             /\blatin|cumbia|reggaeton|merengue|tango|samba|mariachi/g],
+  ["Soul & Funk",       /motown|\bsoul\b|r&b|\brnb\b|\bfunk/g],
+  ["Blues",             /\bblues\b/g],
+  ["Gospel",            /gospel/g],
+  ["Hip-Hop",           /hip[\s-]?hop|\brap\b/g],
+  ["Goth & Industrial", /\bgoth|darkwave|industrial|death guild|post[\s-]punk|new wave/g],
+  ["Punk & Metal",      /\bpunk|\bmetal\b|hardcore|thrash/g],
+  ["Electronic",        /techno|house music|deep house|tech house|\bedm\b|electronic|\bdj\b|drum (?:and|&) bass|\bdnb\b|\brave\b|trance/g],
+  ["Disco",             /disco|\b[789]0s\b|throwback/g],
+  ["Reggae",            /reggae|\bdub\b|\bska\b|dancehall/g],
+  ["Folk & Country",    /\bfolk|bluegrass|country|americana|honky[\s-]?tonk|old[\s-]time/g],
+  ["Rock & Indie",      /\brock\b|indie|garage rock|grunge|shoegaze|psych/g],
+  ["World",             /afrobeat|flamenco|klezmer|celtic|\birish\b|bollywood|k-?pop|balkan|fado/g],
+  ["Cabaret",           /cabaret|\bdrag\b|burlesque|piano bar/g, "t"],
+  ["Musical",           /\bmusical\b|broadway/g, "t"],
+  ["Holiday",           /holiday|christmas|xmas|carol|messiah|hanukkah/g, "t"],
+  ["Comedy",            /comedy|stand[\s-]?up|improv/g],
+  ["Singer-Songwriter", /singer[\s-]songwriter|acoustic/g],
+];
+function firstStyle(text, titleOnlyOk) {
+  for (const [label, re, only] of STYLE_RULES) {
+    if (only === "t" && !titleOnlyOk) continue;
+    re.lastIndex = 0;
+    if (re.test(text)) return label;
+  }
+  return null;
+}
+function mostMentionedStyle(text) {
+  let best = null, bestN = 0;
+  for (const [label, re, only] of STYLE_RULES) {
+    if (only === "t") continue;
+    const n = (text.match(re) || []).length;
+    if (n > bestN) { best = label; bestN = n; }
+  }
+  return best;
+}
+function inferStyle(title, tags, desc, fallback) {
+  const lc = s => (s || "").toLowerCase();
+  return firstStyle(lc(title), true)
+      || firstStyle(lc((tags || []).join(" ")), false)
+      || mostMentionedStyle(lc(desc))
+      || fallback;
+}
+
 /* Map one Vibemap GeoJSON feature to our show shape. */
 function normalizeEvent(f) {
   const p = f.properties || {};
@@ -723,6 +790,7 @@ function normalizeEvent(f) {
     id: p.id || f.id,
     artist: p.name,
     genre,
+    style: inferStyle(p.name, p.tags, p.description, currentGenre === "Music" ? "Live music" : currentGenre),
     venue: p.hotspots_place || "venue",
     date: start.replace(" ", "T"),
     lat, lng,
@@ -823,20 +891,41 @@ function syncGenreBar() {
   els.genreBar.style.display = CITIES[currentCity].live ? "" : "none";
 }
 
-let tileLayer = null;
+/* Mapbox raster tiles (Static Tiles API). The public token comes from the
+   map-config function (MAPBOX_TOKEN env var) so it isn't committed. */
+let tileLayer = null, mapboxToken = null;
+const MAPBOX_STYLES = { light: "mapbox/light-v11", dark: "mapbox/dark-v11" };
+const MAPBOX_ATTRIB =
+  '© <a href="https://www.mapbox.com/about/maps/" target="_blank" rel="noopener">Mapbox</a> ' +
+  '© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>';
+
+async function loadMapboxToken() {
+  try {
+    const r = await fetch("/.netlify/functions/map-config", { cache: "no-cache" });
+    if (r.ok) mapboxToken = (await r.json()).mapboxToken;
+  } catch (e) {}
+  if (!mapboxToken) console.warn("No MAPBOX_TOKEN set — base map tiles disabled.");
+}
+
 function swapTiles(dark) {
   if (!map) return;
-  const url = dark
-    ? "https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png"
-    : "https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png";
-  if (tileLayer) map.removeLayer(tileLayer);
-  tileLayer = L.tileLayer(url, { maxZoom: 19 }).addTo(map);
+  if (tileLayer) { map.removeLayer(tileLayer); tileLayer = null; }
+  if (!mapboxToken) return;
+  const style = dark ? MAPBOX_STYLES.dark : MAPBOX_STYLES.light;
+  const url = `https://api.mapbox.com/styles/v1/${style}/tiles/{z}/{x}/{y}{r}?access_token=${mapboxToken}`;
+  tileLayer = L.tileLayer(url, {
+    tileSize: 512, zoomOffset: -1, maxZoom: 19, attribution: MAPBOX_ATTRIB,
+  }).addTo(map);
 }
 
 function initMap() {
-  map = L.map("map", { zoomControl: true, attributionControl: false })
+  map = L.map("map", { zoomControl: true, attributionControl: true })
         .setView(CITIES[currentCity].center, CITIES[currentCity].zoom);
+  map.attributionControl.setPrefix(false);
   markerLayer = L.layerGroup().addTo(map);   // tiles added by setTheme() → swapTiles()
+  // Once the token arrives, (re)draw tiles in the current theme.
+  loadMapboxToken().then(() =>
+    swapTiles(document.documentElement.getAttribute("data-theme") === "dark"));
 }
 
 function setTheme(theme) {
@@ -855,6 +944,9 @@ function fmtWhen(iso) {
   const time = d.toLocaleTimeString(undefined, { hour: "numeric", minute: "2-digit" });
   return `${day} · ${time}`;
 }
+
+/* Mock shows carry a hand-set genre; live ones an inferred style. */
+function styleOf(s) { return s.style || s.genre || "Live music"; }
 
 function initials(name) {
   return name.split(/\s+/).slice(0,2).map(w => w[0]).join("").toUpperCase();
@@ -900,10 +992,10 @@ function renderCrate() {
     const code = String.fromCharCode(65 + (Math.floor(i / 10) % 18)) + (n === 9 ? "0" : n + 1);
     return `
     <div class="card" draggable="true" data-id="${s.id}" title="Drag up to the player, or tap ▶">
-      <div class="sel-code">${code}</div>
-      <div class="card-thumb"${s.image ? ` style="background-image:url('${s.image}')"` : ""}>${s.image ? "" : initials(s.artist)}</div>
+      <div class="card-thumb"${s.image ? ` style="background-image:url('${s.image}')"` : ""}>${s.image ? "" : initials(s.artist)}<span class="sel-code">${code}</span></div>
       <div class="info">
         <div class="name">${s.artist}</div>
+        <div class="style">${styleOf(s)}</div>
         <div class="sub">${s.venue} · ${fmtWhen(s.date)}</div>
       </div>
       <button class="card-play" data-id="${s.id}" aria-label="Play ${s.artist}" title="Play on the player">▶</button>
@@ -944,7 +1036,7 @@ function renderMarkers() {
     m.bindPopup(`
       <div class="popup-card">
         <div class="pc-name">${s.artist}</div>
-        <div class="pc-meta">${s.genre} · ${s.venue}<br/>${fmtWhen(s.date)}</div>
+        <div class="pc-meta">${styleOf(s)} · ${s.venue}<br/>${fmtWhen(s.date)}</div>
         <button onclick="play('${s.id}')">▶ Listen on the player</button>
         ${sflink}
       </div>`);
@@ -1034,7 +1126,7 @@ async function play(id) {
   els.nowPlaying.innerHTML = `
     <div class="np-artist">${s.artist}</div>
     <div class="np-song" id="npSong"></div>
-    <div class="np-meta">${s.genre} · ${s.venue} · ${fmtWhen(s.date)}</div>
+    <div class="np-meta">${styleOf(s)} · ${s.venue} · ${fmtWhen(s.date)}</div>
     ${sflink}`;
   els.embedWrap.style.display = "block";
   songState = null;
